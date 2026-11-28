@@ -231,16 +231,6 @@ public class RobotHardware {
         return angle;
     }
 
-    /**
-     * Move in any direction for a mecanum drivetrain continuously at maximum power (1.0).
-     *
-     * @param forward move the robot forward or backward (-1.0 to 1.0)
-     * @param strafe  strafe the robot left or right (-1.0 to 1.0)
-     * @param rotate  rotate the robot clockwise or anti-clockwise (-1.0 to 1.0)
-     */
-    public void mecanumDrive(double forward, double strafe, double rotate) {
-        mecanumDrive(forward, strafe, rotate, 1.0);
-    }
 
     /**
      * Move in any direction for a mecanum drivetrain continuously with an overall power multiplier.
@@ -268,6 +258,17 @@ public class RobotHardware {
         }
 
         setDrivePower(leftFrontPower, rightFrontPower, leftBackPower, rightBackPower);
+    }
+
+    /**
+     * Move in any direction for a mecanum drivetrain continuously at maximum power (1.0).
+     *
+     * @param forward move the robot forward or backward (-1.0 to 1.0)
+     * @param strafe  strafe the robot left or right (-1.0 to 1.0)
+     * @param rotate  rotate the robot clockwise or anti-clockwise (-1.0 to 1.0)
+     */
+    public void mecanumDrive(double forward, double strafe, double rotate) {
+        mecanumDrive(forward, strafe, rotate, 1.0);
     }
 
     /**
