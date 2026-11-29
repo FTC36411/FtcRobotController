@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.notCritical;
+package org.firstinspires.ftc.teamcode.OLD;
 
 import static android.os.SystemClock.sleep;
 
@@ -15,8 +15,8 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  */
 
 @Disabled
-@Autonomous(name = "Complex Auto")
-public class TestAuto extends OpMode {
+@Autonomous(name = "Scrimmage Auto")
+public class ShooterAutonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
     public final int LAUNCHER_TARGET_VELOCITY = 1400;
@@ -25,7 +25,7 @@ public class TestAuto extends OpMode {
 
     @Override
     public void init() {
-        //pulls the methods for setup of all the hardware
+        //pulls the methods to setup all of the hardware
         robot.init(hardwareMap);
         telemetry.addData("Status", "Initialized");
     }
@@ -46,8 +46,15 @@ public class TestAuto extends OpMode {
 
 
         //moves the robot forward
-        robot.mecanumDrive(1.0, 0.0, 0.0, 0.5, 0.5);
+        robot.setDrivePower(-1.0, -1.0, -1.0, -1.0);
+        sleep(500);
+        robot.setDrivePower(0, 0, 0, 0);
+        sleep(500);
 
+        //moves the robot back to park
+        robot.setDrivePower(1.0, 1.0, 1.0, 1.0);
+        sleep(700);
+        robot.setDrivePower(0, 0, 0, 0);
     }
 
     @Override

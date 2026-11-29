@@ -2,12 +2,12 @@
 
 
 
-package org.firstinspires.ftc.teamcode.notCritical;
+package org.firstinspires.ftc.teamcode.OLD;
 
-import static org.firstinspires.ftc.teamcode.notCritical.Subsystems.Constants.cx;
-import static org.firstinspires.ftc.teamcode.notCritical.Subsystems.Constants.cy;
-import static org.firstinspires.ftc.teamcode.notCritical.Subsystems.Constants.fx;
-import static org.firstinspires.ftc.teamcode.notCritical.Subsystems.Constants.fy;
+import static org.firstinspires.ftc.teamcode.OLD.Subsystems.Constants.cx;
+import static org.firstinspires.ftc.teamcode.OLD.Subsystems.Constants.cy;
+import static org.firstinspires.ftc.teamcode.OLD.Subsystems.Constants.fx;
+import static org.firstinspires.ftc.teamcode.OLD.Subsystems.Constants.fy;
 
 import android.util.Size;
 
@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import org.firstinspires.ftc.teamcode.notCritical.Utilities.Vision.BioBuzzProcessor;
+import org.firstinspires.ftc.teamcode.OLD.Utilities.Vision.BioBuzzProcessor;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
