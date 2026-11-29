@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * Shoots 4 balls into the hive and gains 8 scoring points
  */
 
-@Disabled
+
 @Autonomous(name = "Scrimmage Auto")
 public class ShooterAutonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
