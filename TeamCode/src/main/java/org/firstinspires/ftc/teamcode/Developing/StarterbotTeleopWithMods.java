@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * Created based on {@link BioBuzzStarterbotTeleopMecanum}
  * See CONTROLS_MAPPING.md for full details.
  */
-@TeleOp(name = "Modified Teleop", group = "StarterBot")
+@TeleOp(name = "2ControlTeleOp", group = "StarterBot")
 public class StarterbotTeleopWithMods extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 

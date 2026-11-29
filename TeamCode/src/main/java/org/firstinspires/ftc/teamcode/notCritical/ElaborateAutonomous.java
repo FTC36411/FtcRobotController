@@ -1,8 +1,9 @@
-package org.firstinspires.ftc.teamcode.Developing;
+package org.firstinspires.ftc.teamcode.notCritical;
 
 import static android.os.SystemClock.sleep;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * gets 20 points from tipping the hive once, and gets 8 swarm points
  */
 
+@Disabled
 @Autonomous
 public class ElaborateAutonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();

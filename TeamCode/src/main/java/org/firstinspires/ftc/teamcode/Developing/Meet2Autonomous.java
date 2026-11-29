@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 
 @Autonomous
-public class ElaborateAutonomous2 extends OpMode {
+public class Meet2Autonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
     public final int LAUNCHER_TARGET_VELOCITY = 1400; //2678 RPM
     public final int LAUNCHER_MIN_VELOCITY = 950; //2571 RPM //1200
@@ -23,12 +23,12 @@ public class ElaborateAutonomous2 extends OpMode {
         FINISHED
     }
 
-    ElaborateAutonomous2.State state = ElaborateAutonomous2.State.START;
+    Meet2Autonomous.State state = Meet2Autonomous.State.START;
 
     @Override
     public void init() {
         robot.init(hardwareMap);
-        state = ElaborateAutonomous2.State.START;
+        state = Meet2Autonomous.State.START;
         telemetry.addData("Status", "Initialized");
     }
 
@@ -37,7 +37,7 @@ public class ElaborateAutonomous2 extends OpMode {
         switch (state) {
             case START:
                 telemetry.addLine("Started Program");
-                state = ElaborateAutonomous2.State.SHOOT_BALLS;
+                state = Meet2Autonomous.State.SHOOT_BALLS;
                 break;
             case SHOOT_BALLS:
                 // Shoots balls from the position
@@ -48,23 +48,23 @@ public class ElaborateAutonomous2 extends OpMode {
                 }
                 robot.setWindmillPower(1.0);
                 sleep(3000);
-                state = ElaborateAutonomous2.State.LEAVE_STARTING_POSITION;
+                state = Meet2Autonomous.State.LEAVE_STARTING_POSITION;
                 break;
             case LEAVE_STARTING_POSITION:
                 //moves the robot forward
                 robot.mecanumDrive(0.0, 0.0, 1.0, "rotate90");
-                state = ElaborateAutonomous2.State.COLLECT_POLLEN_FROM_PERIMETER;
+                state = Meet2Autonomous.State.COLLECT_POLLEN_FROM_PERIMETER;
                 break;
             case COLLECT_POLLEN_FROM_PERIMETER:
                 //collects pollen from flower
                 robot.setIntakePower(1.0);
                 robot.mecanumDrive(1.0, 0.0, 0.0, 0.5);
-                state = ElaborateAutonomous2.State.PARK;
+                state = Meet2Autonomous.State.PARK;
                 break;
             case PARK:
                 robot.mecanumDrive(-1.0,0.0,0.0,0.5);
                 robot.mecanumDrive(0.0,0.0,-1.0,"rotate90");
-                state = ElaborateAutonomous2.State.FINISHED;
+                state = Meet2Autonomous.State.FINISHED;
                 break;
             default:
                 telemetry.addLine("Autonomous Mode Completed!");
