@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * www.gobilda.com/content/downloads/3200-2627-0004_example-code.zip
  */
 
-@TeleOp(name = "Mec BioBuzz StarterBot Teleop", group = "StarterBot")
+@TeleOp(name = "1ControllerTeleOp", group = "StarterBot")
 public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
