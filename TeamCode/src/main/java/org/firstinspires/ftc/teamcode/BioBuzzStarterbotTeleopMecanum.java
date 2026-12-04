@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
+import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardwareNames;
 
 /**
  * This is the starter TeleOp code that came with the starter bot.
@@ -20,7 +21,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1400;
+    final int LAUNCHER_TARGET_VELOCITY = RobotHardwareNames.LAUNCHER_TARGET_VELOCITY;
     public final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 40;
 
     double leftFrontPower;
@@ -38,7 +39,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     public void loop() {
         // 1. Mecanum Drive (Driver 1)
         // Negate left_stick_y because pushing forward on joystick is negative (-1.0)
-        robot.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        robot.mecanumDrive(-gamepad1.right_stick_x, gamepad1.left_stick_x, gamepad1.left_stick_y);
 
         // 2. Intake Control (Operator / Driver 2)
         double intakePower = gamepad1.right_trigger - gamepad1.left_trigger;

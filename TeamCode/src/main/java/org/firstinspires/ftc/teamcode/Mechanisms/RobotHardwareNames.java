@@ -28,4 +28,6 @@ public final class RobotHardwareNames {
     // Other
     public static final String IMU = "imu";
 
+    public static final int LAUNCHER_TARGET_VELOCITY = 1375;
+
 }

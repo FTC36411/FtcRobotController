@@ -4,13 +4,16 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
+import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardwareNames;
 
 @Autonomous(name = "Meet 2 Autonomous (Iterative)")
 public class Meet2Autonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
-    public final int LAUNCHER_TARGET_VELOCITY = 1400;
-    public final int LAUNCHER_MIN_VELOCITY = 950;
-    private final ElapsedTime stateTimer = new ElapsedTime();
+    final int LAUNCHER_TARGET_VELOCITY = RobotHardwareNames.LAUNCHER_TARGET_VELOCITY;
+    public final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 40;
+    private final ElapsedTime stateTimer = new ElapsedTime(
+
+    );
 
     enum State {
         START,
@@ -53,7 +56,7 @@ public class Meet2Autonomous extends OpMode {
                 break;
 
             case LEAVE_STARTING_POSITION:
-                robot.mecanumDrive(-1.0, 0.0, 0.0, 0.2, 0.2);
+                robot.mecanumDrive(-1.0, 0.0, 0.0,1.0, 0.2);
 
                 stateTimer.reset();
                 state = State.COLLECT_POLLEN_FROM_PERIMETER;
@@ -61,8 +64,8 @@ public class Meet2Autonomous extends OpMode {
                 break;
 
             case COLLECT_POLLEN_FROM_PERIMETER:
-                robot.mecanumDrive(0.0, 1.0, 0.0, 0.5, 0.8);
-                robot.mecanumDrive(1.0, 0.0, 0.0, 0.5, 0.3);
+                robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 0.8);
+                robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.3);
                 robot.setIntakePower(1.0);
                 if (stateTimer.seconds() > 1.5) {
                     robot.setIntakePower(0);
