@@ -53,17 +53,18 @@ public class Meet2Autonomous extends OpMode {
                 break;
 
             case LEAVE_STARTING_POSITION:
-                robot.mecanumDrive(0.0, 0.0, 1.0, 0.5);
-                if (stateTimer.seconds() > 1.0) { // Rotate for 1 sec
-                    stateTimer.reset();
-                    state = State.COLLECT_POLLEN_FROM_PERIMETER;
-                }
+                robot.mecanumDrive(-1.0, 0.0, 0.0, 0.2, 0.2);
+
+                stateTimer.reset();
+                state = State.COLLECT_POLLEN_FROM_PERIMETER;
+
                 break;
 
             case COLLECT_POLLEN_FROM_PERIMETER:
+                robot.mecanumDrive(0.0, 1.0, 0.0, 0.5, 0.8);
+                robot.mecanumDrive(1.0, 0.0, 0.0, 0.5, 0.3);
                 robot.setIntakePower(1.0);
-                robot.mecanumDrive(1.0, 0.0, 0.0, 0.5);
-                if (stateTimer.seconds() > 2.0) { // Drive for 2 sec
+                if (stateTimer.seconds() > 1.5) {
                     robot.setIntakePower(0);
                     stateTimer.reset();
                     state = State.PARK;
@@ -71,14 +72,11 @@ public class Meet2Autonomous extends OpMode {
                 break;
 
             case PARK:
-                if (stateTimer.seconds() < 1.0) {
-                    robot.mecanumDrive(-1.0, 0.0, 0.0, 0.5);
-                } else if (stateTimer.seconds() < 2.0) {
-                    robot.mecanumDrive(0.0, 0.0, -1.0, 0.5);
-                } else {
-                    robot.setDrivePower(0, 0, 0, 0);
-                    state = State.FINISHED;
-                }
+                robot.mecanumDrive(0.0, -1.0, 0.0, 0.5, 0.2);
+                robot.mecanumDrive(-1.0, 0.0, 0.0, 0.5, 3);
+                robot.mecanumDrive(0.0, 1.0, 0.0, 0.5, 0.5);
+                robot.setDrivePower(0, 0, 0, 0);
+                state = State.FINISHED;
                 break;
 
             case FINISHED:

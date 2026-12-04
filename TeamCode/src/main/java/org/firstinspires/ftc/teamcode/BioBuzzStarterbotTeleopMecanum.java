@@ -38,7 +38,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     public void loop() {
         // 1. Mecanum Drive (Driver 1)
         // Negate left_stick_y because pushing forward on joystick is negative (-1.0)
-        robot.mecanumDrive(-gamepad1.right_stick_x, gamepad1.left_stick_x, gamepad1.left_stick_y);
+        robot.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 
         // 2. Intake Control (Operator / Driver 2)
         double intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
