@@ -76,7 +76,7 @@ public class RobotHardware {
         // Motor directions
         if (leftFrontDrive != null) leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         if (rightFrontDrive != null) rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        if (leftBackDrive != null) leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        if (leftBackDrive != null) leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
 
         // Brake behavior
@@ -284,7 +284,6 @@ public class RobotHardware {
         mecanumDrive(forward, strafe, rotate, power);
         sleep((long) (time > 10 ? time : time * 1000));
         setDrivePower(0, 0, 0, 0);
-        sleep(2000);
     }
 
     /**
@@ -316,6 +315,6 @@ public class RobotHardware {
      * @param stopCondition String condition command (e.g. "rotate180")
      */
     public void mecanumDrive(double forward, double strafe, double rotate, String stopCondition) {
-    mecanumDrive(forward, strafe, rotate, 1.0, stopCondition);
+        mecanumDrive(forward, strafe, rotate, 1.0, stopCondition);
     }
 }
