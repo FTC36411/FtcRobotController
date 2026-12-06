@@ -74,7 +74,7 @@ public class RobotHardware {
         imu = getHardware(hwMap, IMU.class, RobotHardwareNames.IMU, statusLog);
 
         // Motor directions
-        if (leftFrontDrive != null) leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        if (leftFrontDrive != null) leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
         if (rightFrontDrive != null) rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         if (leftBackDrive != null) leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -142,6 +142,8 @@ public class RobotHardware {
      * @param rightBack  Power for right back drive motor.
      */
     public void setDrivePower(double leftFront, double rightFront, double leftBack, double rightBack) {
+        double trimmedLeftFront = leftFront * RobotHardwareNames.LEFT_FRONT_SPEED_FACTOR;
+        if (leftFrontDrive != null) leftFrontDrive.setPower(trimmedLeftFront);
         if (rightFrontDrive != null) rightFrontDrive.setPower(rightFront);
         if (leftBackDrive != null) leftBackDrive.setPower(leftBack);
         if (rightBackDrive != null) rightBackDrive.setPower(rightBack);
@@ -157,7 +159,18 @@ public class RobotHardware {
         if (leftIntakeServo != null) leftIntakeServo.setPower(power);
         if (rightIntakeServo != null) rightIntakeServo.setPower(power);
     }
+
+    /**
+     * Set power to the intake motor and both intake servos for a specified time.
+     *
+     * @param power Power level (-1.0 to 1.0).
+     * @param time Duration in seconds or milliseconds.
+     */
     public void setIntakePower(double power, double time) {
+        setIntakePower(power);
+        sleep((long) (time > 10 ? time : time * 1000));
+        setIntakePower(0);
+    }
     /**
      * Set power to the intake motor.
      *

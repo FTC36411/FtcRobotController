@@ -69,6 +69,8 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
         boolean launcherIsUpToSpeed = Math.abs(robot.getLauncherVelocity()) >= LAUNCHER_MIN_VELOCITY;
         if ((gamepad1.left_bumper && launcherIsUpToSpeed)) {
             robot.setWindmillPower(1.0);
+        } else if (gamepad1.right_bumper) {
+            robot.setWindmillPower(-1.0);
         } else {
             robot.setWindmillPower(0.0);
         }
