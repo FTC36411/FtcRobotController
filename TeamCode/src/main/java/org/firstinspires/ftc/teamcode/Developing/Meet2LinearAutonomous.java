@@ -21,7 +21,12 @@ public class Meet2LinearAutonomous extends LinearOpMode {
         waitForStart();
 
         if (opModeIsActive()) {
-            // 1. Shoot Balls
+            // Move forward to get in line with hive
+            telemetry.addLine("Positioning to hive");
+            telemetry.update();
+            robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.02);
+
+            // Shoot Balls
             telemetry.addLine("State: Shooting Balls");
             telemetry.update();
             robot.setLauncherVelocity(LAUNCHER_TARGET_VELOCITY);
@@ -38,19 +43,19 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             robot.setWindmillPower(0);
             robot.setLauncherVelocity(0);
 
-            // 2. Leave Starting Position
+            // Leave Starting Position
             telemetry.addLine("State: Leaving Starting Position");
             telemetry.update();
             robot.mecanumDrive(-1.0, 0.0, 0.0, 1.0, 0.2);
 
-            // 3. Collect Pollen
+            // Collect Pollen
             telemetry.addLine("State: Collecting Pollen");
             telemetry.update();
             robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 0.8);
             robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.3);
             robot.setIntakePower(1.0, 1.5);
 
-            // 4. Park
+            // Park
             telemetry.addLine("State: Parking");
             telemetry.update();
             robot.mecanumDrive(0.0, -1.0, 0.0, 0.5, 0.2);
