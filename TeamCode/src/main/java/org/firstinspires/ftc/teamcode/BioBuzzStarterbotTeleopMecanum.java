@@ -22,7 +22,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
     final int LAUNCHER_TARGET_VELOCITY = RobotHardwareNames.LAUNCHER_TARGET_VELOCITY;
-    public final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 40;
+    final int LAUNCHER_MIN_VELOCITY = RobotHardwareNames.LAUNCHER_MIN_VELOCITY;
 
     double leftFrontPower;
     double rightFrontPower;

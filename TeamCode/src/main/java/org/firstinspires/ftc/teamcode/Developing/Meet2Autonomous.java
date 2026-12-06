@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardwareNames;
 public class Meet2Autonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
     final int LAUNCHER_TARGET_VELOCITY = RobotHardwareNames.LAUNCHER_TARGET_VELOCITY;
-    public final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 40;
+    final int LAUNCHER_MIN_VELOCITY = RobotHardwareNames.LAUNCHER_MIN_VELOCITY;
     private final ElapsedTime stateTimer = new ElapsedTime(
 
     );
@@ -66,12 +66,10 @@ public class Meet2Autonomous extends OpMode {
             case COLLECT_POLLEN_FROM_PERIMETER:
                 robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 0.8);
                 robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.3);
-                robot.setIntakePower(1.0);
-                if (stateTimer.seconds() > 1.5) {
-                    robot.setIntakePower(0);
-                    stateTimer.reset();
-                    state = State.PARK;
-                }
+                robot.setIntakePower(1.0, 1.5);
+                robot.setIntakePower(0);
+                stateTimer.reset();
+                state = State.PARK;
                 break;
 
             case PARK:

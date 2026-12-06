@@ -142,7 +142,6 @@ public class RobotHardware {
      * @param rightBack  Power for right back drive motor.
      */
     public void setDrivePower(double leftFront, double rightFront, double leftBack, double rightBack) {
-        if (leftFrontDrive != null) leftFrontDrive.setPower(leftFront);
         if (rightFrontDrive != null) rightFrontDrive.setPower(rightFront);
         if (leftBackDrive != null) leftBackDrive.setPower(leftBack);
         if (rightBackDrive != null) rightBackDrive.setPower(rightBack);
@@ -158,6 +157,7 @@ public class RobotHardware {
         if (leftIntakeServo != null) leftIntakeServo.setPower(power);
         if (rightIntakeServo != null) rightIntakeServo.setPower(power);
     }
+    public void setIntakePower(double power, double time) {
     /**
      * Set power to the intake motor.
      *
