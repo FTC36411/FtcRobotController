@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.Developing;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardwareNames;
 
+@Disabled
 @Autonomous(name = "Meet 2 Autonomous (Iterative)")
 public class Meet2Autonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
