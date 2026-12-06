@@ -74,7 +74,7 @@ public class RobotHardware {
         imu = getHardware(hwMap, IMU.class, RobotHardwareNames.IMU, statusLog);
 
         // Motor directions
-        if (leftFrontDrive != null) leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        if (leftFrontDrive != null) leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         if (rightFrontDrive != null) rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         if (leftBackDrive != null) leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -142,8 +142,7 @@ public class RobotHardware {
      * @param rightBack  Power for right back drive motor.
      */
     public void setDrivePower(double leftFront, double rightFront, double leftBack, double rightBack) {
-        double trimmedLeftFront = leftFront * RobotHardwareNames.LEFT_FRONT_SPEED_FACTOR;
-        if (leftFrontDrive != null) leftFrontDrive.setPower(trimmedLeftFront);
+        if (leftFrontDrive != null) leftFrontDrive.setPower(leftFront);
         if (rightFrontDrive != null) rightFrontDrive.setPower(rightFront);
         if (leftBackDrive != null) leftBackDrive.setPower(leftBack);
         if (rightBackDrive != null) rightBackDrive.setPower(rightBack);
