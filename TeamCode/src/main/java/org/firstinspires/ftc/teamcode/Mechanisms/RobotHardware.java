@@ -23,6 +23,19 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
  */
 public class RobotHardware {
 
+    // 2D Field Pose (x, y, heading)
+    public static class Pose {
+        public double x = 0.0;
+        public double y = 0.0;
+        public double h = 0.0; // Heading in radians
+
+        public Pose(double x, double y, double h) {
+            this.x = x;
+            this.y = y;
+            this.h = h;
+        }
+    }
+
     // Hardware components
     public DcMotor leftFrontDrive = null;
     public DcMotor leftBackDrive = null;
@@ -35,6 +48,34 @@ public class RobotHardware {
     public CRServo windmillServo = null;
     public Servo windmillPositionalServo = null;
     public IMU imu = null;
+
+    // goBILDA Pinpoint Odometry Computer
+    public GoBildaPinpointDriver pinpoint = null;
+
+    // Odometry Encoders & Variables
+    public DcMotor encoderLeft = null;
+    public DcMotor encoderRight = null;
+    public DcMotor encoderAux = null;
+
+    private int currentLeftPosition = 0;
+    private int currentRightPosition = 0;
+    private int currentAuxPosition = 0;
+    private int oldLeftPosition = 0;
+    private int oldRightPosition = 0;
+    private int oldAuxPosition = 0;
+
+    // Odometry Tuning Constants (Adjust for your specific hardware)
+    public static final double TICKS_PER_REV = 8192.0; // REV Through-Bore Encoder ticks per revolution
+    public static final double WHEEL_RADIUS_CM = 2.4;  // Dead wheel radius in cm
+    public static final double cm_per_tick = (2.0 * Math.PI * WHEEL_RADIUS_CM) / TICKS_PER_REV;
+    public static final double LENGTH = 35.0;           // Track width (distance between left and right dead wheels in cm)
+
+    public Pose pos = new Pose(0, 0, 0);
+
+    // Telemetry debug metrics
+    public double telemetrydx = 0.0;
+    public double telemetrydy = 0.0;
+    public double telemetrydh = 0.0;
 
     public String initStatus = "OK";
 
@@ -56,6 +97,30 @@ public class RobotHardware {
 
         leftIntakeServo = getHardware(hwMap, CRServo.class, RobotHardwareNames.LEFT_INTAKE_SERVO, statusLog);
         rightIntakeServo = getHardware(hwMap, CRServo.class, RobotHardwareNames.RIGHT_INTAKE_SERVO, statusLog);
+
+        // goBILDA Pinpoint Odometry Computer Hardware Retrieval
+        pinpoint = getHardware(hwMap, GoBildaPinpointDriver.class, "pinpoint", statusLog);
+        if (pinpoint == null) {
+            pinpoint = getHardware(hwMap, GoBildaPinpointDriver.class, "odo", statusLog);
+        }
+
+        if (pinpoint != null) {
+            // Configure default Pinpoint pod resolution, offsets, and directions
+            pinpoint.setOffsets(-84.0, -168.0); // Default X and Y pod offset in mm (customize for your robot)
+            pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.GOBILDA_4_BAR_PODS);
+            pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+            pinpoint.resetPosAndHeading();
+        }
+
+        // Odometry Dead Wheel Encoders (Try dedicated names first, fallback to drive motor encoder ports)
+        encoderLeft = getHardware(hwMap, DcMotor.class, "encoderLeft", statusLog);
+        if (encoderLeft == null) encoderLeft = leftBackDrive;
+
+        encoderRight = getHardware(hwMap, DcMotor.class, "encoderRight", statusLog);
+        if (encoderRight == null) encoderRight = rightBackDrive;
+
+        encoderAux = getHardware(hwMap, DcMotor.class, "encoderAux", statusLog);
+        if (encoderAux == null) encoderAux = rightFrontDrive;
 
         // Windmill Servo: Try CRServo first with "ballrotator" name
         windmillServo = getHardware(hwMap, CRServo.class, RobotHardwareNames.WINDMILL_SERVO, statusLog);
@@ -80,10 +145,10 @@ public class RobotHardware {
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
 
         // Brake behavior
-        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(BRAKE);
-        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(BRAKE);
+        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(FLOAT);
+        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(FLOAT);
         if (intake != null) intake.setZeroPowerBehavior(FLOAT);
 
         // Run using encoder
@@ -328,5 +393,61 @@ public class RobotHardware {
      */
     public void mecanumDrive(double forward, double strafe, double rotate, String stopCondition) {
         mecanumDrive(forward, strafe, rotate, 1.0, stopCondition);
+    }
+
+    /**
+     * Odometry update function. Uses goBILDA Pinpoint Odometry Computer if available,
+     * or falls back to 3-wheel software dead wheel integration.
+     * Call this inside your loop or autonomous step to continuously track (x, y, heading).
+     */
+    public void odometry() {
+        if (pinpoint != null) {
+            pinpoint.update();
+            org.firstinspires.ftc.robotcore.external.navigation.Pose2D posMm = pinpoint.getPosition();
+            pos.x = posMm.getX(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM);
+            pos.y = posMm.getY(org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM);
+            pos.h = posMm.getHeading(org.firstinspires.ftc.robotcore.external.navigation.AngleUnit.RADIANS);
+            return;
+        }
+
+        oldRightPosition = currentRightPosition;
+        oldLeftPosition = currentLeftPosition;
+        oldAuxPosition = currentAuxPosition;
+
+        if (encoderRight != null) currentRightPosition = -encoderRight.getCurrentPosition();
+        if (encoderLeft != null) currentLeftPosition = encoderLeft.getCurrentPosition();
+        if (encoderAux != null) currentAuxPosition = encoderAux.getCurrentPosition();
+
+        int dn1 = currentLeftPosition - oldLeftPosition;
+        int dn2 = currentRightPosition - oldRightPosition;
+        int dn3 = currentAuxPosition - oldAuxPosition;
+
+        // the robot has moved and turned a tiny bit between two measurements:
+        double dtheta = cm_per_tick * ((dn2 - dn1) / (LENGTH));
+        double dx = cm_per_tick * ((dn1 + dn2) / 2.0);
+        double dy = cm_per_tick * (dn3 + ((dn2 - dn1) / 2.0));
+
+        telemetrydx = dx;
+        telemetrydy = dy;
+        telemetrydh = dtheta;
+
+        // small movement of the robot gets added to the field coordinate system:
+        pos.h += dtheta / 2.0;
+        pos.x += dx * Math.cos(pos.h) - dy * Math.sin(pos.h);
+        pos.y += dx * Math.sin(pos.h) + dy * Math.cos(pos.h);
+        pos.h += dtheta / 2.0;
+        pos.h = normDiff(pos.h);
+    }
+
+    /**
+     * Normalizes an angle to the range (-PI, PI].
+     *
+     * @param angle Angle in radians.
+     * @return Normalized angle in radians.
+     */
+    private double normDiff(double angle) {
+        while (angle > Math.PI) angle -= 2 * Math.PI;
+        while (angle <= -Math.PI) angle += 2 * Math.PI;
+        return angle;
     }
 }
