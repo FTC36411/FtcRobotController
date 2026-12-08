@@ -87,7 +87,7 @@ public class RobotHardware {
         if (intake != null) intake.setZeroPowerBehavior(FLOAT);
 
         // Run using encoder
-        if (leftFrontDrive != null) leftFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        if (leftFrontDrive != null) leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         if (leftBackDrive != null) leftBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         if (rightFrontDrive != null) rightFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         if (rightBackDrive != null) rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
