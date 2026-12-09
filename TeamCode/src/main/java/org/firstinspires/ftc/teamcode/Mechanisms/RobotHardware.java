@@ -193,12 +193,32 @@ public class RobotHardware {
     }
 
     /**
+     * Set target velocity for the launcher motor in Revolutions Per Minute.
+     *
+     * @param rpms Target velocity in RPMs.
+     */
+    public void setLauncherVelocityRPMs(double rpms) {
+        // RPM to DPS:  360deg/rev * 1min/60s = 6
+        if (launcher != null) launcher.setVelocity(rpms*6,AngleUnit.DEGREES);
+    }
+
+    /**
      * Get current velocity of the launcher motor.
      *
      * @return Velocity in encoder ticks per second.
      */
     public double getLauncherVelocity() {
-        return launcher != null ? launcher.getVelocity() : 0;
+        return launcher != null ? launcher.getVelocity() : -999;
+    }
+
+    /**
+     * Get current velocity of the launcher motor in RPMs.
+     *
+     * @return Velocity in RPMs.
+     */
+    public double getLauncherVelocityRPM() {
+        // DPS to RPM: 60sec/min * 1rev/360deg = 1/6 (~0.1667)
+        return launcher == null ? -999 : (launcher.getVelocity(AngleUnit.DEGREES) / 6);
     }
 
     /**
