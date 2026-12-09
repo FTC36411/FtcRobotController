@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class KSTuner extends OpMode {
 
     Flywheel flywheel = new Flywheel();
+
+    public double kS = 0;
     @Override
     public void init() {
         flywheel.init(hardwareMap);
@@ -14,6 +16,7 @@ public class KSTuner extends OpMode {
 
     @Override
     public void loop() {
+        flywheel.setMotorPower(kS);
 
     }
 }
