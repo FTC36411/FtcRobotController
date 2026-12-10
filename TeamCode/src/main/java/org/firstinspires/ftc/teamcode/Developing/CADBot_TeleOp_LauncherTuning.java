@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.BioBuzzStarterbotTeleopMecanum;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 
@@ -84,12 +85,18 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
     void updateTelemetry() {
         telemetry.addLine("==[MOTORS]==");
         telemetry.addData("Motors", "LF (%.2f), RF (%.2f)", leftFrontPower, rightFrontPower);
+        telemetry.addLine("==[LAUNCHER]==");
+        telemetry.addData("Launcher Connect", (robot.launcher != null));
         telemetry.addLine("==[RPMS]==");
         telemetry.addData("LAUNCH RPM  [Goal]", launchRPM);
         telemetry.addData("LAUNCH RPM  [Curr]", robot.getLauncherVelocityRPM());
-        telemetry.addData("LAUNCH RPM  [Err]", launchRPM - robot.getLauncherVelocityRPM());
+        if(robot.launcher != null) {
+            telemetry.addData("LAUNCH Velo [ticks]", robot.launcher.getVelocity());
+            telemetry.addData("LAUNCH Velo [deg]", robot.launcher.getVelocity(AngleUnit.DEGREES));
+            telemetry.addData("LAUNCH RPM  [Err]", launchRPM - robot.getLauncherVelocityRPM());
+        }
         telemetry.addLine("==[PIDF]==");
-        telemetry.addData("LAUNCH PIDF [P.I.D.F]","P (%.3f).I(%.1f).D(%.1f).F(%.3f)",kP,0,0,kF);
+        telemetry.addData("LAUNCH PIDF [P.I.D.F]","P %.3f).I(%.1f).D(%.1f).F(%.3f)",kP,0.0,0.0,kF);
         telemetry.update();
 
     }
