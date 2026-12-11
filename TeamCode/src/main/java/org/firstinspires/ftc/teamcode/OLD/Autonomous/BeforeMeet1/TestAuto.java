@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OLD;
+package org.firstinspires.ftc.teamcode.OLD.Autonomous.BeforeMeet1;
 
 import static android.os.SystemClock.sleep;
 
@@ -14,9 +14,9 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * Shoots 4 balls into the hive and gains 8 scoring points
  */
 
-
-@Autonomous(name = "Scrimmage Auto")
-public class ShooterAutonomous extends OpMode {
+@Disabled
+@Autonomous(name = "Complex Auto")
+public class TestAuto extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
     public final int LAUNCHER_TARGET_VELOCITY = 1400;
@@ -25,7 +25,7 @@ public class ShooterAutonomous extends OpMode {
 
     @Override
     public void init() {
-        //pulls the methods to setup all of the hardware
+        //pulls the methods for setup of all the hardware
         robot.init(hardwareMap);
         telemetry.addData("Status", "Initialized");
     }
@@ -46,15 +46,8 @@ public class ShooterAutonomous extends OpMode {
 
 
         //moves the robot forward
-        robot.setDrivePower(-1.0, -1.0, -1.0, -1.0);
-        sleep(500);
-        robot.setDrivePower(0, 0, 0, 0);
-        sleep(500);
+        robot.mecanumDrive(1.0, 0.0, 0.0, 0.5, 0.5);
 
-        //moves the robot back to park
-        robot.setDrivePower(1.0, 1.0, 1.0, 1.0);
-        sleep(700);
-        robot.setDrivePower(0, 0, 0, 0);
     }
 
     @Override

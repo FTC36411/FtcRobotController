@@ -1,6 +1,6 @@
 # Controls Mapping: StarterbotTeleopWithMods
 
-This document provides the complete control mapping for the [`StarterbotTeleopWithMods.java`](StarterbotTeleopWithMods.java) OpMode.
+This document provides the complete control mapping for the [`../StarterbotTeleopWithMods.java`](../StarterbotTeleopWithMods.java) OpMode.
 
 ---
 
