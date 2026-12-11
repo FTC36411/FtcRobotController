@@ -32,7 +32,7 @@ public final class RobotHardwareNames {
     public static final int LAUNCHER_TARGET_VELOCITY = 1400;
     public static final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 80;
 
-    //depricated
+    //deprecated
     public static final double LEFT_FRONT_SPEED_FACTOR = 0.8;
 
 }
