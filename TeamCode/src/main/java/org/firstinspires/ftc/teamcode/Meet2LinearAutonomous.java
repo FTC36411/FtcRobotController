@@ -49,7 +49,7 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             // Leave Starting Position
             telemetry.addLine("State: Leaving Starting Position");
             telemetry.update();
-            robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 0.2 * timeMultiplier);
+            //robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 0.2 * timeMultiplier);
 
             // Collect Pollen
             telemetry.addLine("State: Collecting Pollen");
@@ -65,7 +65,7 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             telemetry.update();
             robot.mecanumDrive(0.0, -1.0, 0.0, speed, 0.2 * timeMultiplier);
             robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 1.55 * timeMultiplier);
-            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 0.5 * timeMultiplier);
+            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 0.3 * timeMultiplier);
 
             robot.setDrivePower(0, 0, 0, 0);
             telemetry.addLine("Autonomous Mode Completed!");
