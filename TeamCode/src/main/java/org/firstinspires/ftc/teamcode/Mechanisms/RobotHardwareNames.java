@@ -5,6 +5,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms;
  * Reference these constants across your OpModes so that when a device name
  * changes in the Robot Configuration on the Driver Station, you only have
  * to change it once in this file.
+ * Grant was here :0
  */
 public final class RobotHardwareNames {
 
@@ -29,7 +30,7 @@ public final class RobotHardwareNames {
     public static final String IMU = "imu";
 
     // Change this to adjust the launcher velocity
-    public static final int LAUNCHER_TARGET_VELOCITY = 1400;
+    public static final int LAUNCHER_TARGET_VELOCITY = 1500;
     public static final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 80;
 
     //deprecated
