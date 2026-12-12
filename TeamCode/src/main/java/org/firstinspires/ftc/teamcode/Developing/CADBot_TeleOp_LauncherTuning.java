@@ -75,7 +75,7 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
         if( (gamepad1.start || gamepad1.options) ) {runLauncher = !runLauncher;}
         robot.setLauncherVelocityRPMs(runLauncher?launchRPM:0.0);
 
-        if( (gamepad1.guide || gamepad1.back) ) {runWindmill = !runWindmill;
+        if( (gamepad1.guide || gamepad1.back || gamepad1.share) ) {runWindmill = !runWindmill;
             if(gamepad1.left_bumper && gamepad1.right_bumper) {feedPower *= -1.0;}}
         robot.setWindmillPower(runWindmill?feedPower:0);
 
@@ -114,7 +114,7 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
         if(pidMode) {
             if(setP) {kP += increment;}
             else if (setF) {kF += increment;}
-            robot.launcher.setVelocityPIDFCoefficients(kP,0,0,kF);
+            robot.launcher.setVelocityPIDFCoefficients(kP,0.0,0.0,kF);
             //RobotHardware Defaults: PIDFCoefficients(40, 0, 0, 12.5));
         }
     }
