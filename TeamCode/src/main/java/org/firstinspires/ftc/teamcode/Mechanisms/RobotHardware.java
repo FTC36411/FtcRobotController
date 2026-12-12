@@ -80,10 +80,10 @@ public class RobotHardware {
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
 
         // Brake behavior
-        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(BRAKE);
-        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(BRAKE);
+        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(FLOAT);
+        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(FLOAT);
         if (intake != null) intake.setZeroPowerBehavior(FLOAT);
 
         // Run using encoder
