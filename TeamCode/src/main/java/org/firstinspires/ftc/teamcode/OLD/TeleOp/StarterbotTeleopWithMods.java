@@ -1,8 +1,9 @@
-package org.firstinspires.ftc.teamcode.Developing;
+package org.firstinspires.ftc.teamcode.OLD.TeleOp;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -15,6 +16,8 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * Created based on {@link BioBuzzStarterbotTeleopMecanum}
  * See CONTROLS_MAPPING.md for full details.
  */
+
+@Disabled
 @TeleOp(name = "2ControlTeleOp", group = "StarterBot")
 public class StarterbotTeleopWithMods extends OpMode {
     private final RobotHardware robot = new RobotHardware();

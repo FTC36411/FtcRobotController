@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.OLD;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -8,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 /**
  * Test OpMode to verify connection and test the windmill servo directly with diagnostic telemetry.
  */
-//@Disabled
+@Disabled
 @TeleOp(name = "Test Windmill Servo", group = "Test")
 public class Test extends OpMode {
     public final RobotHardware robot = new RobotHardware();

@@ -80,14 +80,14 @@ public class RobotHardware {
         if (rightBackDrive != null) rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
 
         // Brake behavior
-        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(BRAKE);
-        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(BRAKE);
-        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(BRAKE);
+        if (leftFrontDrive != null) leftFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (rightFrontDrive != null) rightFrontDrive.setZeroPowerBehavior(FLOAT);
+        if (leftBackDrive != null) leftBackDrive.setZeroPowerBehavior(FLOAT);
+        if (rightBackDrive != null) rightBackDrive.setZeroPowerBehavior(FLOAT);
         if (intake != null) intake.setZeroPowerBehavior(FLOAT);
 
         // Run using encoder
-        if (leftFrontDrive != null) leftFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        if (leftFrontDrive != null) leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         if (leftBackDrive != null) leftBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         if (rightFrontDrive != null) rightFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         if (rightBackDrive != null) rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -157,6 +157,18 @@ public class RobotHardware {
         if (intake != null) intake.setPower(power);
         if (leftIntakeServo != null) leftIntakeServo.setPower(power);
         if (rightIntakeServo != null) rightIntakeServo.setPower(power);
+    }
+
+    /**
+     * Set power to the intake motor and both intake servos for a specified time.
+     *
+     * @param power Power level (-1.0 to 1.0).
+     * @param time Duration in seconds or milliseconds.
+     */
+    public void setIntakePower(double power, double time) {
+        setIntakePower(power);
+        sleep((long) (time > 10 ? time : time * 1000));
+        setIntakePower(0);
     }
     /**
      * Set power to the intake motor.

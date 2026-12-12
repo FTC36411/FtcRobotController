@@ -1,8 +1,9 @@
-package org.firstinspires.ftc.teamcode.OLD;
+package org.firstinspires.ftc.teamcode.OLD.Autonomous.BeforeMeet1;
 
 import static android.os.SystemClock.sleep;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  */
 
 
+@Disabled
 @Autonomous (name = "MoveForwardAndBack")
 public class StarterAutonomous extends OpMode {
     private final RobotHardware robot = new RobotHardware();
