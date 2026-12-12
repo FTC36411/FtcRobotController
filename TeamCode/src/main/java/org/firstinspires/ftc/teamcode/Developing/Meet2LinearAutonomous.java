@@ -54,9 +54,11 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             // Collect Pollen
             telemetry.addLine("State: Collecting Pollen");
             telemetry.update();
-            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 0.8 * timeMultiplier);
-            robot.mecanumDrive(1.0, 0.0, 0.0, speed, 0.3 * timeMultiplier);
-            robot.setIntakePower(1.0, 1.5);
+            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 1.2 * timeMultiplier);
+            robot.setIntakePower(1.0);
+            robot.mecanumDrive(1.0, 0.0, 0.0, speed, 0.7 * timeMultiplier);
+            sleep(1200);
+            robot.setIntakePower(0.0);
 
             // Park
             telemetry.addLine("State: Parking");
