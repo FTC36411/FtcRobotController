@@ -20,8 +20,9 @@
  *   SOFTWARE.
  */
 
-package org.firstinspires.ftc.teamcode.OLD;
+package org.firstinspires.ftc.teamcode.OLD.TeleOp.BeforeMeet1;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -46,7 +47,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  */
 
 @TeleOp
-//@Disabled
+@Disabled
 public class GobildaTeleop extends OpMode {
 
     public final RobotHardware robot = new RobotHardware();
