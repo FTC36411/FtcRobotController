@@ -12,6 +12,9 @@ public class Meet2LinearAutonomous extends LinearOpMode {
     final int LAUNCHER_TARGET_VELOCITY = RobotHardwareNames.LAUNCHER_TARGET_VELOCITY;
     final int LAUNCHER_MIN_VELOCITY = RobotHardwareNames.LAUNCHER_MIN_VELOCITY;
 
+    final double speed = 0.5;
+    final double timeMultiplier = 1 / speed;
+
     @Override
     public void runOpMode() {
         robot.init(hardwareMap);
@@ -24,7 +27,7 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             // Move forward to get in line with hive
             telemetry.addLine("Positioning to hive");
             telemetry.update();
-            robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.02);
+            robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 0.08 * timeMultiplier);
 
             // Shoot Balls
             telemetry.addLine("State: Shooting Balls");
@@ -46,21 +49,21 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             // Leave Starting Position
             telemetry.addLine("State: Leaving Starting Position");
             telemetry.update();
-            robot.mecanumDrive(-1.0, 0.0, 0.0, 1.0, 0.2);
+            robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 0.2 * timeMultiplier);
 
             // Collect Pollen
             telemetry.addLine("State: Collecting Pollen");
             telemetry.update();
-            robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 0.8);
-            robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.3);
+            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 0.8 * timeMultiplier);
+            robot.mecanumDrive(1.0, 0.0, 0.0, speed, 0.3 * timeMultiplier);
             robot.setIntakePower(1.0, 1.5);
 
             // Park
             telemetry.addLine("State: Parking");
             telemetry.update();
-            robot.mecanumDrive(0.0, -1.0, 0.0, 0.5, 0.2);
-            robot.mecanumDrive(-1.0, 0.0, 0.0, 0.5, 3.0);
-            robot.mecanumDrive(0.0, 1.0, 0.0, 0.5, 0.5);
+            robot.mecanumDrive(0.0, -1.0, 0.0, speed, 0.2 * timeMultiplier);
+            robot.mecanumDrive(-1.0, 0.0, 0.0, speed, 1.55 * timeMultiplier);
+            robot.mecanumDrive(0.0, 1.0, 0.0, speed, 0.5 * timeMultiplier);
 
             robot.setDrivePower(0, 0, 0, 0);
             telemetry.addLine("Autonomous Mode Completed!");
