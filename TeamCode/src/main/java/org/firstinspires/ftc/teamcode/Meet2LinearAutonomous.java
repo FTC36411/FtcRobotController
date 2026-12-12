@@ -56,7 +56,7 @@ public class Meet2LinearAutonomous extends LinearOpMode {
             telemetry.update();
             robot.mecanumDrive(0.0, 1.0, 0.0, speed, 1.2 * timeMultiplier);
             robot.setIntakePower(1.0);
-            robot.mecanumDrive(1.0, 0.0, 0.0, speed, 0.7 * timeMultiplier);
+            robot.mecanumDrive(1.0, 0.0, 0.0, speed, 1.2 * timeMultiplier);
             sleep(1200);
             robot.setIntakePower(0.0);
 
