@@ -18,7 +18,7 @@ public class SimpleAuto extends LinearOpMode {
         waitForStart();
 
         if (opModeIsActive()) {
-            robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.8);
+            robot.mecanumDrive(1.0, 0.0, 0.0, 1.0, 0.5);
             robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 0.5);
             robot.setDrivePower(0, 0, 0, 0);
         }
