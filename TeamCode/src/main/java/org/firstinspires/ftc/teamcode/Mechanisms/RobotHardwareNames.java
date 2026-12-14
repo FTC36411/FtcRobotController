@@ -29,7 +29,7 @@ public final class RobotHardwareNames {
     public static final String IMU = "imu";
 
     // Change this to adjust the launcher velocity
-    public static final int LAUNCHER_TARGET_VELOCITY = 1400;
+    public static final int LAUNCHER_TARGET_VELOCITY = 1450;
     public static final int LAUNCHER_MIN_VELOCITY = LAUNCHER_TARGET_VELOCITY - 80;
 
     //deprecated
