@@ -22,6 +22,7 @@ public class Meet2Autonomous extends OpMode {
         SHOOT_BALLS,
         LEAVE_STARTING_POSITION,
         COLLECT_POLLEN_FROM_PERIMETER,
+        SHOOT_BALLS_AGAIN,
         PARK,
         FINISHED
     }
@@ -71,13 +72,29 @@ public class Meet2Autonomous extends OpMode {
                 robot.setIntakePower(1.0, 1.5);
                 robot.setIntakePower(0);
                 stateTimer.reset();
-                state = State.PARK;
+                state = State.SHOOT_BALLS_AGAIN;
+                break;
+
+            case SHOOT_BALLS_AGAIN:
+                robot.mecanumDrive(0.0,-1.0,0.0,1.0,0.2);
+                robot.mecanumDrive(-1.0,0.0,0.0,1.0,2.5);
+                robot.mecanumDrive(0.0,-1.0,0.0,1.0,0.5);
+                robot.mecanumDrive(0.0,0.0,1.0,1.0,"180degrees");
+                robot.setLauncherVelocity(LAUNCHER_TARGET_VELOCITY);
+                if (robot.getLauncherVelocity() >= LAUNCHER_MIN_VELOCITY) {
+                    robot.setWindmillPower(1.0);
+                }
+                if (stateTimer.seconds() > 3.0) {
+                    robot.setWindmillPower(0);
+                    robot.setLauncherVelocity(0);
+                    stateTimer.reset();
+                    state = State.PARK;
+                }
                 break;
 
             case PARK:
-                robot.mecanumDrive(0.0, -1.0, 0.0, 0.5, 0.2);
-                robot.mecanumDrive(-1.0, 0.0, 0.0, 0.5, 3);
-                robot.mecanumDrive(0.0, 1.0, 0.0, 0.5, 0.5);
+                robot.mecanumDrive(0.0, 1.0, 0.0, 1.0, 1.0);
+                robot.mecanumDrive(1.0, 0.0, 0.0, 0.5, 0.7);
                 robot.setDrivePower(0, 0, 0, 0);
                 state = State.FINISHED;
                 break;
