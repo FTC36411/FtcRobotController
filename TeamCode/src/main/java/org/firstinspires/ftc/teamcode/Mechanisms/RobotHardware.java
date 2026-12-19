@@ -95,7 +95,7 @@ public class RobotHardware {
         // Launcher setup
         if (launcher != null) {
             launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(2.5, 0, 0, 0.5));
+            launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
         }
 
         // Servo initializations
