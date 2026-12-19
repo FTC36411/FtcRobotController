@@ -8,9 +8,11 @@ public class Flywheel {
     private DcMotorEx motor;
 
     private double encoderCPM = 28;
+
+    private double gearRatio = 1;
     private double Kv, Ks, Kp;
 
-    private void init(HardwareMap hwMap) {
+    public void init(HardwareMap hwMap) {
         motor = hwMap.get(DcMotorEx.class, "Motor");
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
@@ -25,6 +27,6 @@ public class Flywheel {
     }
 
     public double getRPM(){
-        return ((getTicksPerSec()/encoderCPM) * 60);
+        return ((getTicksPerSec()/encoderCPM) * 60)/ gearRatio;
     }
 }
