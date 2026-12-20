@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
  * - Imports core TeleOp code from {@link BioBuzzStarterbotTeleopMecanum}
  * - See also CONTROLS_MAPPING.md for default controls from parent code.
  */
-@TeleOp(name = "LAUNCHTUNERTeleOp", group = "StarterBot")
+@TeleOp(name = "LAUNCHTUNETeleOp-I", group = "StarterBot")
 public class CADBot_TeleOp_LauncherTuning extends OpMode {
     private final RobotHardware robot = new RobotHardware();
 
@@ -32,10 +32,10 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
     public boolean runLauncher = false;
     public boolean runWindmill = false;
     public double  feedPower = 1.0;  // Windmill default power
-    public double  kP = 0.001;       // PIDF Proportional Coefficient
-    public double  kF = 0.001;       // PIDF FeedForward Coefficient
-    public int     launchRPM = 1500; // Initial default RPM
-    public final int RPM_TOLERANCE = 100; // Tolerance for target velocity
+    public double  kP = 2.5;       // PIDF Proportional Coefficient
+    public double  kF = 0.3;       // PIDF FeedForward Coefficient
+    public int     launchRPM = 175; // Initial default RPM
+    public final int RPM_TOLERANCE = 10; // Tolerance for target velocity
 
 
     @Override
@@ -58,7 +58,7 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
                 (gamepad1.left_trigger > 0.33),          // Enable PIDMode
                  gamepad1.left_bumper,                   // doSubtract
                  gamepad1.dpad_left,gamepad1.dpad_right, // set kP, set kF
-                (gamepad1.triangle || gamepad1.y),       // ONE
+                (gamepad1.triangle || gamepad1.y),       // HALF
                 (gamepad1.square   || gamepad1.x),       // TENTH
                 (gamepad1.circle   || gamepad1.b),       // HUNDREDTH
                 (gamepad1.cross    || gamepad1.a));      // THOUSANDTH
@@ -66,8 +66,8 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
         setLaunchRPM(
                 (gamepad1.right_trigger > 0.33),         // Enable RPMMode
                  gamepad1.right_bumper,                  // doSubtract
-                (gamepad1.triangle || gamepad1.y),       // FIFTY
-                (gamepad1.square   || gamepad1.x),       // TWENTY
+                (gamepad1.triangle || gamepad1.y),       // TWENTY-FIVE
+                (gamepad1.square   || gamepad1.x),       // TEN
                 (gamepad1.circle   || gamepad1.b),       // FIVE
                 (gamepad1.cross    || gamepad1.a));      // ONE
 
@@ -106,11 +106,11 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
             boolean decrement,
             boolean setP,
             boolean setF,
-            boolean one,
+            boolean half,
             boolean tenth,
             boolean cent,
             boolean mil) {
-        double increment = ((one?1.0:0.0) + (tenth?0.1:0.0) + (cent?0.01:0.0) + (mil?0.001:0.0)) * (decrement?-1.0:1.0);
+        double increment = ((half?0.5:0.0) + (tenth?0.1:0.0) + (cent?0.01:0.0) + (mil?0.001:0.0)) * (decrement?-1.0:1.0);
         if(pidMode) {
             if(setP) {kP += increment;}
             else if (setF) {kF += increment;}
@@ -122,11 +122,11 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
     void setLaunchRPM(
             boolean rpmMode,
             boolean decrement,
-            boolean fifty,
-            boolean twenty,
+            boolean twentyfive,
+            boolean ten,
             boolean five,
             boolean one) {
-        int increment = ((fifty?50:0) + (twenty?20:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
+        int increment = ((twentyfive?25:0) + (ten?10:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
         if(rpmMode) {
             launchRPM += increment;
             robot.setLauncherVelocityRPMs(launchRPM);
