@@ -10,7 +10,8 @@ public class Flywheel {
     private double encoderCPM = 28;
 
     private double gearRatio = 1;
-    private double Kv, Ks, Kp;
+    // Just 0.17 for now, may change it later
+    private double Kv = 0.17, Ks, Kp;
 
     public void init(HardwareMap hwMap) {
         motor = hwMap.get(DcMotorEx.class, "Motor");
