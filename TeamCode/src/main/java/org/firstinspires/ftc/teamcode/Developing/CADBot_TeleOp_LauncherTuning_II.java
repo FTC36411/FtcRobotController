@@ -90,18 +90,20 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         telemetry.addData("Motors", "LF (%.2f), RF (%.2f)", leftFrontPower, rightFrontPower);
         telemetry.addLine("==[LAUNCHER]==");
         telemetry.addData("Launcher Connect", (launcherFly != null));
+        telemetry.addLine("==[PIDF]==");
+        telemetry.addData("LAUNCH PIDF [P-F]","P (%.3f) - F(%.3f)",kP,kF);
         telemetry.addLine("==[Velo]==");
         telemetry.addData("LAUNCH Speed [Goal]", launchTicks);
-        telemetry.addData("LAUNCH Speed [Curr]", launcherFly.getVelocity());
         if(launcherFly != null) {
-            telemetry.addData("LAUNCH Velo [ticks]", launcherFly.getVelocity());
-            telemetry.addData("LAUNCH Velo [deg]", launcherFly.getDPS());
-            telemetry.addData("LAUNCH Velo [RPM]", launcherFly.getRPM());
-            telemetry.addData("LAUNCH Velo [TPM]", launcherFly.getTPR());
+            telemetry.addData("LAUNCH Speed [Curr]", launcherFly.getVelocity());
             telemetry.addData("LAUNCH RPM  [Err]", launchTicks - launcherFly.getVelocity());
         }
-        telemetry.addLine("==[PIDF]==");
-        telemetry.addData("LAUNCH PIDF [P.I.D.F]","P %.3f).I(%.1f).D(%.1f).F(%.3f)",kP,0.0,0.0,kF);
+        telemetry.addLine("==[DEBUG]==");
+        if(launcherFly != null) {
+            telemetry.addData("MOTOR Ratio [TPD]", launcherFly.getTPD());
+            telemetry.addData("LAUNCH Velo [DPS]", launcherFly.getDPS());
+            telemetry.addData("LAUNCH Velo [RPM]", launcherFly.getRPM());
+        }
         telemetry.update();
 
     }

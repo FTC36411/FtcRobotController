@@ -95,15 +95,16 @@ public class Flywheel {
      */
     public double getRPM() {
         // DPS to RPM: 60sec/min * 1rev/360deg = 1/6 (~0.1667)
-        return motor == null ? -999 : (motor.getVelocity(AngleUnit.DEGREES) / 6);
+        // TPS to RPM: 60sec/min * 1rev/28ticks =
+        return motor == null ? -999 : ( (motor.getVelocity()/goBildaPPR) * 60);
     }
 
     /**
-     * Get ratio of motor ticks to revolutions.
-     * @return Ticks Per Revolution.
+     * Get ratio of motor ticks to degrees.
+     * @return Ticks Per Degree.
      */
-    public double getTPR() {
-        return motor == null ? -999 : ((360 * motor.getVelocity()) / motor.getVelocity(AngleUnit.DEGREES));
+    public double getTPD() {
+        return motor == null ? -999 : (motor.getVelocity() / motor.getVelocity(AngleUnit.DEGREES));
     }
 
     /**
@@ -124,7 +125,7 @@ public class Flywheel {
      */
     public void setRPMs(double rpms) {
         // RPM to DPS:  360deg/rev * 1min/60s = 6
-        if (motor != null) motor.setVelocity(rpms*6,AngleUnit.DEGREES);
+        if (motor != null) motor.setVelocity(rpms*(6.0/100),AngleUnit.DEGREES);
     }
 
     /**
