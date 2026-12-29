@@ -8,19 +8,17 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.BioBuzzStarterbotTeleopMecanum;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
-import org.firstinspires.ftc.teamcode.Mechanisms.Flywheel;
 
 /**
- * DECEMBER 19, 2026
+ * DECEMBER 09, 2026
  * CADBot_TeleOp_LauncherTuning
- * Fork of {@link CADBot_TeleOp_LauncherTuning} with experimental Launcher modifications
+ * Fork of {@link StarterbotTeleopWithMods} with experimental Launcher modifications
  * - Imports core TeleOp code from {@link BioBuzzStarterbotTeleopMecanum}
  * - See also CONTROLS_MAPPING.md for default controls from parent code.
  */
 @TeleOp(name = "LAUNCHTUNETeleOp-II", group = "StarterBot")
 public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
     private final RobotHardware robot = new RobotHardware();
-    private final Flywheel pidfLauncher = new Flywheel();
 
     // Control-Loop Real-Time Values
     double leftFrontPower;
@@ -31,12 +29,11 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
     // Flywheel / Launcher and Windmill Feed Defaults
     public boolean runLauncher = false;
     public boolean runWindmill = false;
-    public double  feedPower = 1.0;       // Windmill default power
-    public double  kP = 2.5;              // PIDF Proportional Coefficient
-    public double  kF = 0.3;              // PIDF FeedForward Coefficient
-    public int     launchTickVelo = 1680; // Initial Launcher speed in Ticks
-    public int     launchRPM = 175;       // Initial default RPM
-    public final int RPM_TOLERANCE = 10;  // Tolerance for target velocity
+    public double  feedPower = 1.0;  // Windmill default power
+    public double  kP = 0.001;       // PIDF Proportional Coefficient
+    public double  kF = 0.001;       // PIDF FeedForward Coefficient
+    public int     launchRPM = 1500; // Initial default RPM
+    public final int RPM_TOLERANCE = 100; // Tolerance for target velocity
 
 
     @Override
@@ -46,9 +43,6 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         robot.rightFrontDrive.setZeroPowerBehavior(BRAKE);
         robot.leftBackDrive.setZeroPowerBehavior(BRAKE);
         robot.rightBackDrive.setZeroPowerBehavior(BRAKE);
-        pidfLauncher.setPFCoefficients(kP,kF);
-        //robot.setLauncherVelocityRPMs(launchRPM);
-        robot.setLauncherVelocity(launchTickVelo);
         telemetry.addData("Status", "Initialized");
         telemetry.update();
     }
@@ -62,16 +56,16 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
                 (gamepad1.left_trigger > 0.33),          // Enable PIDMode
                  gamepad1.left_bumper,                   // doSubtract
                  gamepad1.dpad_left,gamepad1.dpad_right, // set kP, set kF
-                (gamepad1.triangle || gamepad1.y),       // HALF
-                (gamepad1.square   || gamepad1.x),       // QUARTER
-                (gamepad1.circle   || gamepad1.b),       // TENTH
-                (gamepad1.cross    || gamepad1.a));      // HUNDREDTH
+                (gamepad1.triangle || gamepad1.y),       // ONE
+                (gamepad1.square   || gamepad1.x),       // TENTH
+                (gamepad1.circle   || gamepad1.b),       // HUNDREDTH
+                (gamepad1.cross    || gamepad1.a));      // THOUSANDTH
 
         setLaunchRPM(
                 (gamepad1.right_trigger > 0.33),         // Enable RPMMode
                  gamepad1.right_bumper,                  // doSubtract
-                (gamepad1.triangle || gamepad1.y),       // TWENTY-FIVE
-                (gamepad1.square   || gamepad1.x),       // TEN
+                (gamepad1.triangle || gamepad1.y),       // FIFTY
+                (gamepad1.square   || gamepad1.x),       // TWENTY
                 (gamepad1.circle   || gamepad1.b),       // FIVE
                 (gamepad1.cross    || gamepad1.a));      // ONE
 
@@ -110,28 +104,27 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
             boolean decrement,
             boolean setP,
             boolean setF,
-            boolean half,
-            boolean quarter,
+            boolean one,
             boolean tenth,
-            boolean hundredth) {
-        double increment = ((half?0.5:0.0) + (quarter?0.25:0.0) + (tenth?0.1:0.0) + (hundredth?0.01:0.0)) * (decrement?-1.0:1.0);
+            boolean cent,
+            boolean mil) {
+        double increment = ((one?1.0:0.0) + (tenth?0.1:0.0) + (cent?0.01:0.0) + (mil?0.001:0.0)) * (decrement?-1.0:1.0);
         if(pidMode) {
             if(setP) {kP += increment;}
             else if (setF) {kF += increment;}
-            pidfLauncher.setPFCoefficients(kP,kF);
-            //RobotHardware    Defaults: PIDFCoefficients(40, 0, 0, 12.5);
-            //LauncherTuning_I Defaults: PIDFCoefficients(2.5, 0, 0, 0.5);
+            robot.launcher.setVelocityPIDFCoefficients(kP,0.0,0.0,kF);
+            //RobotHardware Defaults: PIDFCoefficients(40, 0, 0, 12.5));
         }
     }
 
     void setLaunchRPM(
             boolean rpmMode,
             boolean decrement,
-            boolean twentyfive,
-            boolean ten,
+            boolean fifty,
+            boolean twenty,
             boolean five,
             boolean one) {
-        int increment = ((twentyfive?25:0) + (ten?10:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
+        int increment = ((fifty?50:0) + (twenty?20:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
         if(rpmMode) {
             launchRPM += increment;
             robot.setLauncherVelocityRPMs(launchRPM);
@@ -149,10 +142,10 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         max = Math.max(max, Math.abs(rightBackPower));
 
         if (max > 1.0) {
-            leftFrontPower  /= max;
+            leftFrontPower /= max;
             rightFrontPower /= max;
-            leftBackPower   /= max;
-            rightBackPower  /= max;
+            leftBackPower /= max;
+            rightBackPower /= max;
         }
 
         robot.setDrivePower(leftFrontPower, rightFrontPower, leftBackPower, rightBackPower);

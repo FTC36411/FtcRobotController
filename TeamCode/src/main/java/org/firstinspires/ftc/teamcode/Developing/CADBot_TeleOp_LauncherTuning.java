@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 /**
  * DECEMBER 09, 2026
  * CADBot_TeleOp_LauncherTuning
- * Fork of {@link StarterbotTeleopWithMods} with experimental Launcher modifications
+ * Fork of {@link BioBuzzStarterbotTeleopMecanum} with experimental Launcher modifications
  * - Imports core TeleOp code from {@link BioBuzzStarterbotTeleopMecanum}
  * - See also CONTROLS_MAPPING.md for default controls from parent code.
  */
@@ -129,8 +129,8 @@ public class CADBot_TeleOp_LauncherTuning extends OpMode {
         int increment = ((twentyfive?25:0) + (ten?10:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
         if(rpmMode) {
             launchRPM += increment;
-            robot.setLauncherVelocityRPMs(launchRPM);
         }
+        robot.setLauncherVelocityRPMs(launchRPM);
     }
 
     void mecanumDrive(double forward, double strafe, double rotate) {
