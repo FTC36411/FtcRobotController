@@ -32,9 +32,9 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
     public boolean runLauncher = false;
     public boolean runWindmill = false;
     public double  feedPower = 1.0;  // Windmill default power
-    public double  kP = 0.001;       // PIDF Proportional Coefficient
-    public double  kF = 0.001;       // PIDF FeedForward Coefficient
-    public int launchTicks = 800;    // Initial default speed in Ticks/Sec
+    public double  kP = 250;       // PIDF Proportional Coefficient (150-300)
+    public double  kF = 17.5;       // PIDF FeedForward Coefficient (14 (1600) - 18 (1680))
+    public int launchTicks = 1570;    // Initial default speed in Ticks/Sec
     public final int RPM_TOLERANCE = 100; // Tolerance for target velocity
 
 
