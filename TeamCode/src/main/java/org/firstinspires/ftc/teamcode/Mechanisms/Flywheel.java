@@ -111,7 +111,11 @@ public class Flywheel {
      * @param velocity Target velocity in encoder ticks/sec.
      */
     public void setVelocity(double velocity) {
-        if (motor != null) motor.setVelocity(velocity);
+
+        if (motor != null) {
+            motor.setVelocityPIDFCoefficients(kP,0.0,0.0,kF);
+            motor.setVelocity(velocity);
+        }
     }
 
     /**

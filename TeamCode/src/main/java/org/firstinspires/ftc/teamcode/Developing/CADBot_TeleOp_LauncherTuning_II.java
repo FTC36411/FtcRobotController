@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.BioBuzzStarterbotTeleopMecanum;
+import org.firstinspires.ftc.teamcode.Mechanisms.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 
 /**
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.RobotHardware;
 @TeleOp(name = "LAUNCHTUNETeleOp-II", group = "StarterBot")
 public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
     private final RobotHardware robot = new RobotHardware();
+    private final Flywheel launcherFly = new Flywheel();
 
     // Control-Loop Real-Time Values
     double leftFrontPower;
@@ -32,7 +34,7 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
     public double  feedPower = 1.0;  // Windmill default power
     public double  kP = 0.001;       // PIDF Proportional Coefficient
     public double  kF = 0.001;       // PIDF FeedForward Coefficient
-    public int     launchRPM = 1500; // Initial default RPM
+    public int launchTicks = 800;    // Initial default speed in Ticks/Sec
     public final int RPM_TOLERANCE = 100; // Tolerance for target velocity
 
 
@@ -43,6 +45,8 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         robot.rightFrontDrive.setZeroPowerBehavior(BRAKE);
         robot.leftBackDrive.setZeroPowerBehavior(BRAKE);
         robot.rightBackDrive.setZeroPowerBehavior(BRAKE);
+        launcherFly.init(hardwareMap);
+        launcherFly.setPFCoefficients(kP,kF);
         telemetry.addData("Status", "Initialized");
         telemetry.update();
     }
@@ -69,10 +73,11 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
                 (gamepad1.circle   || gamepad1.b),       // FIVE
                 (gamepad1.cross    || gamepad1.a));      // ONE
 
-        // Turn On / Off Robot Flywheel and Windmill
+        // Turn On / Off Robot Flywheel
         if( (gamepad1.start || gamepad1.options) ) {runLauncher = !runLauncher;}
-        robot.setLauncherVelocityRPMs(runLauncher?launchRPM:0.0);
+        launcherFly.setVelocity(runLauncher? launchTicks :0.0);
 
+        // Turn On / Off Robot Windmill
         if( (gamepad1.guide || gamepad1.back || gamepad1.share) ) {runWindmill = !runWindmill;
             if(gamepad1.left_bumper && gamepad1.right_bumper) {feedPower *= -1.0;}}
         robot.setWindmillPower(runWindmill?feedPower:0);
@@ -84,14 +89,16 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         telemetry.addLine("==[MOTORS]==");
         telemetry.addData("Motors", "LF (%.2f), RF (%.2f)", leftFrontPower, rightFrontPower);
         telemetry.addLine("==[LAUNCHER]==");
-        telemetry.addData("Launcher Connect", (robot.launcher != null));
-        telemetry.addLine("==[RPMS]==");
-        telemetry.addData("LAUNCH RPM  [Goal]", launchRPM);
-        telemetry.addData("LAUNCH RPM  [Curr]", robot.getLauncherVelocityRPM());
-        if(robot.launcher != null) {
-            telemetry.addData("LAUNCH Velo [ticks]", robot.launcher.getVelocity());
-            telemetry.addData("LAUNCH Velo [deg]", robot.launcher.getVelocity(AngleUnit.DEGREES));
-            telemetry.addData("LAUNCH RPM  [Err]", launchRPM - robot.getLauncherVelocityRPM());
+        telemetry.addData("Launcher Connect", (launcherFly != null));
+        telemetry.addLine("==[Velo]==");
+        telemetry.addData("LAUNCH Speed [Goal]", launchTicks);
+        telemetry.addData("LAUNCH Speed [Curr]", launcherFly.getVelocity());
+        if(launcherFly != null) {
+            telemetry.addData("LAUNCH Velo [ticks]", launcherFly.getVelocity());
+            telemetry.addData("LAUNCH Velo [deg]", launcherFly.getDPS());
+            telemetry.addData("LAUNCH Velo [RPM]", launcherFly.getRPM());
+            telemetry.addData("LAUNCH Velo [TPM]", launcherFly.getTPR());
+            telemetry.addData("LAUNCH RPM  [Err]", launchTicks - launcherFly.getVelocity());
         }
         telemetry.addLine("==[PIDF]==");
         telemetry.addData("LAUNCH PIDF [P.I.D.F]","P %.3f).I(%.1f).D(%.1f).F(%.3f)",kP,0.0,0.0,kF);
@@ -112,7 +119,8 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
         if(pidMode) {
             if(setP) {kP += increment;}
             else if (setF) {kF += increment;}
-            robot.launcher.setVelocityPIDFCoefficients(kP,0.0,0.0,kF);
+            launcherFly.setPFCoefficients(kP,kF);
+            //robot.launcher.setVelocityPIDFCoefficients(kP,0.0,0.0,kF);
             //RobotHardware Defaults: PIDFCoefficients(40, 0, 0, 12.5));
         }
     }
@@ -126,8 +134,9 @@ public class CADBot_TeleOp_LauncherTuning_II extends OpMode {
             boolean one) {
         int increment = ((fifty?50:0) + (twenty?20:0) + (five?5:0) + (one?1:0)) * (decrement?-1:1);
         if(rpmMode) {
-            launchRPM += increment;
-            robot.setLauncherVelocityRPMs(launchRPM);
+            launchTicks += increment;
+            launcherFly.setVelocity(launchTicks);
+            //robot.setLauncherVelocityRPMs(launchTicks);
         }
     }
 
